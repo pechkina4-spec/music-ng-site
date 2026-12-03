@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Хроноскоп судьбы — Аукцион</title><style>@font-face{font-family:Legend;src:url('https://pechkina4-spec.github.io/music-ng-site/chronoscope-auction/assets/Legend-_1_.woff')}@font-face{font-family:Bazhanov;src:url('https://pechkina4-spec.github.io/music-ng-site/chronoscope-auction/assets/Bazhanov_Regular.woff')}
+:root{color-scheme:dark;--gold:#dfc98b;--muted:#9d8b66;--bg:#100b02}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--gold);font-family:Bazhanov,Georgia,serif}button,input{font:inherit}button,summary,.import{cursor:pointer}button{color:inherit}button:disabled{opacity:.4;cursor:wait}button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #ffe4a2;outline-offset:5px}[hidden]{display:none!important}#auction{min-height:100vh;max-width:1920px;margin:auto;padding:28px 36px 18px;background:radial-gradient(ellipse at 32% 35%,#33241155,transparent 60%)}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #80663755;padding-bottom:21px}.eyebrow{font:15px Bazhanov,Georgia,serif;letter-spacing:normal;color:var(--muted)}h1{font:38px/1.1 Legend,serif;margin:10px 0 0}h2{font:26px/1.15 Legend,serif;margin:0}.top-actions{display:flex;align-items:center;gap:25px}.draft{font-size:14px;color:var(--muted)}summary{font-size:16px}details{position:relative}.menu{position:absolute;right:0;top:35px;width:255px;z-index:10;padding:10px;background:#241b0d;border:1px solid #806637;box-shadow:0 15px 45px #000a}.menu button,.import{display:block;background:none;border:0;text-align:left;padding:12px;width:100%;font-size:16px}.menu button:hover,.import:hover{background:#dfc98b15}.import input{display:none}main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;padding:30px 0}.stage{min-width:0}.section-heading{display:flex;align-items:center;gap:18px;justify-content:center}.rule{flex:1;height:1px;background:linear-gradient(90deg,transparent,#8b784e)}.rule:last-child{transform:scaleX(-1)}.scene{display:grid;align-items:center;min-height:380px;height:clamp(350px,42vw,590px)}#inventory{position:relative;width:100%;aspect-ratio:2982/1584}.board{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.lit{opacity:0;pointer-events:none}#slots{position:absolute;inset:0}.slot{position:absolute;background:transparent;border:0;pointer-events:none}.slot span{display:none}#focus{text-align:center;animation:appear .5s ease-out}#focus .eyebrow{display:block}#gift-image{display:block;object-fit:contain;margin:10px auto 5px;width:70%;height:clamp(210px,24vw,350px);filter:drop-shadow(0 10px 30px #0008)}#gift-name{font-size:30px;max-width:650px;margin:auto}#focus p{color:var(--muted);font-size:18px;margin:12px 0}.controls{text-align:center;min-height:108px}#hint{margin:0 0 17px;color:var(--muted);font-size:18px}.primary,.secondary{border:1px solid #c89c52;padding:15px 40px;min-width:245px;font:24px Legend,serif;background:linear-gradient(#765224,#39260e);box-shadow:inset 0 0 0 3px #100b0270,0 5px 25px #0005;border-radius:3px}.primary:hover:not(:disabled),.secondary:hover{filter:brightness(1.2)}.secondary{background:#21180a}.next{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;font-size:14px;color:#8c7a57;border-top:1px solid #80663733;padding-top:17px;margin-top:18px}.next span:first-child{color:#c0a97a}aside{border-left:1px solid #80663755;padding-left:25px;display:flex;flex-direction:column;max-height:720px}.aside-title{display:flex;align-items:center;justify-content:space-between}.aside-title h2{font-size:26px}#count{font-size:14px;color:var(--muted)}.list-head{display:flex;justify-content:space-between;margin:25px 0 12px;font-size:14px;color:var(--muted)}#people{overflow:auto;max-height:510px;min-height:150px;scrollbar-color:#806637 #1a1206}.person{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:9px;padding:16px 9px;margin-bottom:8px;background:#dfc98b0d;cursor:pointer;min-height:76px}.person input{width:17px;height:17px;accent-color:#c9a65e;margin:0}.person-name{font:21px/1.05 Legend,serif;overflow-wrap:anywhere}.balance{display:flex;align-items:center;gap:5px;font:25px Legend,serif;white-space:nowrap}.balance img{width:25px;height:28px;object-fit:contain}.person.done{background:transparent;color:#94876c}.person.done .person-name{text-decoration:line-through;opacity:.65}.person.done img{opacity:.5}.aside-note{font-size:15px;line-height:1.5;color:var(--muted);margin-top:20px}#source{font-size:13px;color:var(--muted);line-height:1.5}footer{border-top:1px solid #80663733;padding-top:14px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}#notice{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#382a15;border:1px solid #806637;padding:12px 20px;z-index:30;max-width:90%;display:none}#notice.show{display:block}@keyframes appear{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}@media(min-width:1500px){main{grid-template-columns:minmax(0,1fr) 350px;gap:45px}.person-name{font-size:25px}}@media(max-width:1000px){#auction{padding:20px}main{grid-template-columns:minmax(0,1fr) 250px;gap:20px}aside{padding-left:15px}.scene{height:350px;min-height:350px}h1{font-size:30px}.person-name{font-size:18px}.balance{font-size:22px}.next{gap:10px}}@media(max-width:720px){header{align-items:flex-start}.top-actions{gap:12px;flex-direction:column;align-items:flex-end}.draft{font-size:12px}h1{font-size:27px}main{grid-template-columns:1fr}.scene{height:auto;min-height:290px}aside{border-left:0;border-top:1px solid #80663755;padding:22px 0 0}#people{max-height:340px}#gift-image{height:220px}footer{gap:15px}footer span:last-child{display:none}.section-heading h2{font-size:23px}}
+/* The Figma board export includes the canvas backdrop. Its original frame
+   alpha and inner rectangle define the exact visible inventory silhouette. */
+.board:not(.lit){mask-image:url('https://pechkina4-spec.github.io/music-ng-site/chronoscope-auction/assets/frame.png'),linear-gradient(#000,#000);mask-size:100% 100%,89.414% 72.851%;mask-position:center,49.072% 44.186%;mask-repeat:no-repeat;mask-composite:add}
+@media(min-width:1001px){main{grid-template-columns:minmax(0,1fr) 340px;padding:24px 0}.scene{height:clamp(320px,calc(100vh - 400px),500px);min-height:320px}.person-name{font-size:20px}.person{padding:13px 9px;min-height:72px}}
+/* The stage owns its height. Artwork can never paint over the controls. */
+#auction{height:100vh;height:100dvh;min-height:640px;display:flex;flex-direction:column;padding:20px 28px 14px}
+header{flex:none;padding-bottom:16px}h1{font-size:34px}main{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) 285px;gap:25px;padding:20px 0}.stage{display:grid;grid-template-rows:32px minmax(0,1fr) 142px;min-height:0}.scene{position:relative;display:flex;justify-content:center;align-items:center;height:auto;min-height:0;overflow:hidden}#inventory{flex:none;max-width:100%;aspect-ratio:2982/1584}aside{min-height:0;max-height:none;padding-left:20px}#people{min-height:0;max-height:none;flex:1}.person-name{font-size:19px;line-height:1.12}.person-name>span{display:block}.person{padding:12px 8px;min-height:74px;grid-template-columns:18px minmax(0,1fr) auto;gap:8px}.balance{font-size:24px}.list-head{font-size:13px;gap:8px}.balance img{width:23px}.aside-note{margin:12px 0 5px;font-size:14px}#source{font-size:12px;margin-bottom:0}footer{flex:none}
+.controls{position:relative;z-index:2;min-height:0;border-top:1px solid #80663744;padding:14px 0 0;background:var(--bg)}#hint{font-size:16px;margin:0 0 12px;min-height:19px}.action-bar{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}.action-side{display:flex;flex-direction:column;align-items:center;gap:7px}.action-side small{color:var(--muted);font-size:12px}.action-side:first-child{align-items:flex-start}.action-side:last-child{align-items:flex-end}.primary{min-width:210px;padding:14px 22px;font-size:23px}.secondary{min-width:0;padding:12px 16px;font-size:18px}#dice:disabled{cursor:default;opacity:.38}#timer-controls{display:flex;align-items:center;gap:10px}#duration-label{font-size:13px;display:flex;flex-direction:column;gap:4px;color:var(--muted)}select{background:#21180a;color:var(--gold);border:1px solid #806637;padding:5px;font:14px Bazhanov,serif}#running-controls{display:flex;gap:8px}
+#focus{width:100%;height:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 0;gap:8px}#gift-image{width:65%;height:auto;min-height:0;max-height:65%;flex:0 1 auto;object-fit:contain;margin:0}#gift-name{font-size:26px;flex:none;max-width:90%;margin:0}#focus p{font-size:16px;margin:0}#focus.counting #gift-image,#focus.counting h2,#focus.counting p{opacity:.23}#countdown{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none;font:clamp(110px,18vh,210px) Legend,serif;text-shadow:0 0 50px #e4b64c66}.sold-slot{position:absolute;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5%;background:#100b02b8;color:#dfc98bba;font:clamp(10px,1.1vw,19px) Bazhanov,serif;border:1px solid #dfc98b33;pointer-events:none}#focus.sold #gift-image{opacity:.45}#celebration{position:absolute;inset:0;z-index:4;pointer-events:none;display:flex;align-items:center;justify-content:center;flex-direction:column}#celebration strong{font:64px Legend,serif;text-shadow:0 4px 20px #000;background:#100b0299;padding:10px 25px}.hammer{position:relative;width:110px;height:110px;transform:rotate(-35deg);margin-bottom:15px;display:none}.hammer i{position:absolute;width:80px;height:34px;left:10px;top:10px;background:linear-gradient(#e7c77e,#82531c);border:2px solid #edcd80;border-radius:6px}.hammer b{position:absolute;width:15px;height:75px;left:43px;top:42px;background:linear-gradient(90deg,#694317,#d8ae60,#694317);border-radius:0 0 5px 5px}.play .hammer{display:block;animation:strike .55s ease-in forwards}#confetti{position:absolute;inset:0;overflow:hidden}#confetti i{position:absolute;left:var(--x);top:-15%;width:7px;height:13px;background:#c7a45c;animation:confetti 2s var(--delay) ease-in forwards}#confetti i:nth-child(3n){background:#eadeb0}#confetti i:nth-child(4n){background:#805b26}@keyframes confetti{to{transform:translateY(650px) rotate(var(--turn));opacity:0}}@keyframes strike{from{transform:rotate(-80deg) translateY(-30px)}70%{transform:rotate(15deg) translateY(12px)}to{transform:rotate(-20deg)}}@keyframes countPulse{from{transform:scale(1.15);opacity:.6}to{transform:scale(1);opacity:1}}
+@media(max-width:1100px){main{grid-template-columns:minmax(0,1fr) 255px;gap:18px}.person-name{font-size:17px}.primary{min-width:170px;font-size:20px;padding:12px 16px}.secondary{font-size:16px;padding:11px 10px}.action-bar{gap:7px}#hint{font-size:14px}.action-side small{font-size:11px}#gift-name{font-size:23px}}
+@media(max-width:800px){#auction{height:auto;min-height:100vh;padding:18px}main{display:block}.stage{height:650px;grid-template-rows:32px minmax(0,1fr) 160px}.action-bar{grid-template-columns:1fr auto 1fr}aside{height:470px;margin-top:24px;padding:20px 0 0;border-left:0;border-top:1px solid #80663755}.person-name{font-size:20px}.primary{min-width:150px}.secondary{font-size:14px}#timer-controls{flex-direction:column;gap:5px}#duration-label{flex-direction:row;align-items:center}#hint{min-height:34px}.top-actions{gap:8px}#gift-image{max-height:60%}h1{font-size:27px}}
+@media(prefers-reduced-motion:reduce){#focus,.play .hammer,#confetti i{animation:none}#confetti{display:none}}
+#celebration{bottom:100px}#celebration strong{font-size:clamp(38px,5vw,64px)}
+@media(max-height:750px) and (min-width:801px){#celebration .hammer{width:80px;height:75px;transform-origin:center;scale:.75;margin-bottom:0}#celebration strong{font-size:45px}#focus{gap:5px;padding:8px 0}#gift-name{font-size:23px}#focus p{font-size:14px}}
+#dice-dialog{color:var(--gold);background:radial-gradient(ellipse at 50% 40%,#392711,#100b02 75%);border:1px solid #9d7842;border-radius:8px;width:min(850px,94vw);max-height:92vh;padding:26px 32px;box-shadow:0 25px 100px #000c}#dice-dialog::backdrop{background:#080500db;backdrop-filter:blur(5px)}.dice-header{display:flex;justify-content:space-between;align-items:center;gap:20px}.dice-header h2{font-size:32px;margin-top:8px}#dice-help{color:var(--muted);font-size:17px}.dice-players{display:grid;grid-template-columns:1fr 1fr;gap:20px}.dice-players section{min-width:0;text-align:center;border:1px solid #dfc98b33;background:#dfc98b04;padding:15px;border-radius:4px}.dice-players label{display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--muted)}.dice-players input{width:100%;min-width:0;background:#100b02;border:1px solid #806637;color:var(--gold);padding:9px;font:18px Bazhanov,serif;text-align:center}.dice-players input:disabled{opacity:.8}.dice-animation{height:clamp(130px,26vh,260px);width:100%}.dice-animation svg{display:block;width:100%;height:100%}.dice-players output{display:block;font:42px Legend,serif;min-height:50px}.dice-buttons{display:flex;justify-content:center;gap:14px;align-items:center}#dice-verdict{text-align:center;font:22px Bazhanov,serif;min-height:30px}#dice-loading{text-align:center;color:var(--muted);font-size:13px;margin-bottom:0}@media(max-width:600px){#dice-dialog{padding:18px}.dice-players{gap:8px}.dice-players section{padding:8px}.dice-header h2{font-size:26px}.dice-buttons{flex-wrap:wrap}.dice-animation{height:150px}}
+
+/* Event branding; initials are ten pixels larger than their text. */
+.event-logo{display:block;width:184px;height:70px;object-fit:contain;object-position:left center}
+.event-brand h1{margin-top:8px}
+.legend-initial{font-size:calc(1em + 10px);line-height:1}
+#dice-loading:empty{display:none}
+.stage{grid-template-rows:auto minmax(0,1fr) 156px}
+.scene{grid-row:2}.controls{grid-row:3}
+.section-heading .rule{display:none}
+.person-name{line-height:1.25}
+@media(max-width:1100px){.stage{grid-template-rows:auto minmax(0,1fr) 176px}}
+@media(max-width:800px){.stage{grid-template-rows:auto minmax(0,1fr) 200px}.action-bar{grid-template-columns:1fr 1fr}.action-main{grid-column:1/-1;grid-row:1}.action-side:last-child{grid-column:2}.event-logo{width:158px;height:60px}}
+/* Center the page title independently of the logo and settings. */
+#auction>header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px}
+.event-brand{display:contents}
+.event-logo{grid-column:1;grid-row:1}
+.event-brand h1{grid-column:2;grid-row:1;text-align:center;margin:0}
+.top-actions{grid-column:3;grid-row:1;justify-self:end}
+/* Keep the inventory, counter and actions together as one centered group. */
+.stage{display:flex;flex-direction:column;justify-content:center;container-type:inline-size}
+.section-heading{flex:none}
+.scene{flex:0 1 auto;height:calc(100cqw * 1584 / 2982);min-height:0}
+.controls{flex:none;border-top:0;padding-top:6px;padding-bottom:22px}
+#hint{margin-bottom:10px}
+.action-bar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:18px}
+.action-side{position:relative}
+.action-side:first-child:not(:has(button:not([hidden]))){display:none}
+.action-side small{position:absolute;top:calc(100% + 5px);white-space:nowrap;right:0}
+@media(max-width:1100px){.top-actions{gap:8px;flex-direction:column;align-items:flex-end}.event-logo{width:150px;height:58px}.event-brand h1{font-size:30px}}
+@media(max-width:800px){.stage{height:auto;min-height:0;padding:15px 0}.scene{flex:none}.action-bar{gap:12px}#hint{min-height:19px}#auction>header{gap:10px}.event-logo{width:110px;height:48px}.event-brand h1{font-size:23px}.top-actions .draft{display:none}}
+@media(max-width:540px){#auction>header{grid-template-columns:90px minmax(0,1fr) 90px;gap:5px}.event-logo{width:90px;height:42px}.event-brand h1{font-size:19px}.top-actions summary{font-size:13px}}
+/* Compensate only for the empty lower margin in the inventory artwork. */
+.scene:has(#inventory:not([hidden])){margin-bottom:-3cqw}
+
+/* Header group uses the same 25px / 20px divider spacing as the sidebar. */
+#auction>header{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.event-brand{display:flex;align-items:center;min-width:0}
+.event-brand h1{border-left:1px solid #80663755;margin:0 0 0 25px;padding-left:20px;text-align:left;line-height:0.8092}
+.top-actions{flex-shrink:0}
+@media(max-width:1100px){.event-brand h1{margin-left:18px}}
+@media(max-width:540px){.event-brand h1{margin-left:12px;padding-left:12px}.top-actions{max-width:80px}}
+
+.event-brand h1{color:#FBE8BE}
+
+#gift-name{white-space:pre-line}
+/* Keep datalist affordances from shifting the centered participant name. */
+.dice-players input{height:44px;line-height:24px;padding:9px 12px;text-align:center}
+.dice-players input::placeholder{text-align:center;opacity:1}
+.dice-players input::-webkit-calendar-picker-indicator{display:none!important}
+/* Shared button dimensions, based on the desktop dice button. */
+:root{--button-width:180px;--button-height:54px}
+button,.menu .import{box-sizing:border-box;width:var(--button-width);min-width:var(--button-width);max-width:var(--button-width);height:var(--button-height);min-height:var(--button-height);padding:6px 10px;white-space:normal;line-height:20px;flex-shrink:0}
+.primary,.secondary{font-size:18px}
+button .legend-initial{line-height:0}
+.menu button,.menu .import{width:var(--button-width);padding:6px 10px;margin:0 auto;text-align:center}
+.menu .import{display:flex;align-items:center;justify-content:center}
+#timer-controls,#running-controls,.dice-buttons{flex-wrap:wrap;justify-content:center}
+@media(max-width:540px){.dice-header{flex-wrap:wrap}.dice-buttons{gap:10px}.action-bar{gap:12px}}
+
+/* Optical correction for the initial Б in the dice button only. */
+#dice > .legend-initial:first-child{font-size:calc(0.95em + 4.5px)}
+
+/* Optical vertical alignment for Legend button captions. */
+button.primary,button.secondary{padding-top:9px;padding-bottom:3px}
+
+/* Raise the two-line selection status only while the roulette runs. */
+#pick.is-rolling{padding-top:6px;padding-bottom:6px}
+
+/* Participant source belongs to the service menu. */
+.menu #source{margin:12px 10px 4px;padding-top:12px;border-top:1px solid #80663755;font-size:12px;line-height:1.4;text-align:left;overflow-wrap:anywhere}
+
+/* Inventory layers preserve the Figma canvas geometry. */
+.board:not(.lit){mask-image:none}.board-content{position:absolute;left:0;top:0;width:2981.965px;height:1583.682px;transform-origin:top left;transform:scale(var(--board-scale,0));pointer-events:none}.board-content img{display:block}.board-content>div{width:100%;height:100%}
+
+#gift-frame{position:relative;overflow:hidden;width:70%;height:clamp(210px,24vw,350px);margin:10px auto 5px}#gift-frame #gift-image{position:absolute;max-width:none;max-height:none;object-fit:fill;margin:0}@media(max-width:800px){#gift-frame{height:220px}}
+</style></head>
+<body><div id="auction"><header><div class="event-brand"><img class="event-logo" src="https://pechkina4-spec.github.io/music-ng-site/chronoscope-auction/assets/event-logo.svg" alt="Хроноскоп судьбы"><h1>Аукцион<br>подарков</h1></div><div class="top-actions"><span class="draft">Черновик, шаг 3</span><details id="menu"><summary>Настройки</summary><div class="menu"><button id="undo">Отменить действие</button><button id="export">Скачать резервную копию</button><label class="import">Загрузить копию<input id="import" type="file" accept="application/json"></label><button id="refresh">Загрузить список Орбиты</button><button id="reset">Сбросить репетицию</button><p id="source"></p></div></details></div></header>
+<main><section class="stage"><div class="section-heading"><span class="rule"></span><h2 id="stage-title">Инвентарь подарков</h2><span class="rule"></span></div><div class="scene"><div id="countdown" hidden aria-live="assertive"></div><div id="celebration" hidden><div class="hammer"><i></i><b></b></div><strong>Продано!</strong><div id="confetti"></div></div><div id="inventory"><div class="board"><div class="board-content">    <div style="position:relative;width:100%;height:100%" data-node-id="3776:30" data-name="не активные (сразу на экране)">
+      <div style="position:absolute;height:1153.965px;left:154.88px;top:190.06px;width:2666.281px" data-node-id="3776:31" data-name="фон (не активный)">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-position:bottom;pointer-events:none;width:100%;height:100%" src="assets/normal-img.png" />
+      </div>
+      <div style="position:absolute;height:1583.682px;left:0;top:0;width:2981.965px" data-node-id="3776:32" data-name="рамка">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/normal-img1.png" />
+      </div>
+      <div style="position:absolute;left:145.47px;width:827.374px;height:827.374px;top:164.68px" data-node-id="3776:50" data-name="image 42632">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/normal-imgImage42632.png" />
+      </div>
+      <div style="position:absolute;display:flex;height:657.854px;align-items:center;justify-content:center;left:2279.05px;top:267.02px;width:685.802px" data-node-id="3776:51">
+        <div style="flex:none;transform:rotate(-20.19deg)">
+          <div style="height:499.792px;position:relative;width:546.895px" data-name="image 42635">
+            <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/normal-imgImage42635.png" />
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;height:291.557px;left:1061.24px;top:1012.67px;width:493.591px" data-node-id="3776:52" data-name="image 42633">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/normal-imgImage42633.png" />
+      </div>
+      <div style="position:absolute;height:369.001px;left:1396.91px;top:580.38px;width:553.501px" data-node-id="3776:53" data-name="image 42634">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/normal-imgImage42634.png" />
+      </div>
+      <div style="position:absolute;left:2474.17px;width:309.405px;height:309.405px;top:1003.74px" data-node-id="3776:58">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/normal-imgRectangle376715716.png" />
+      </div>
+      <div style="position:absolute;height:339.41px;left:972.85px;top:596.38px;width:282.661px" data-node-id="3776:59" data-name="image 42636">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/normal-imgImage42636.png" />
+      </div>
+      <div style="position:absolute;left:2072.54px;width:342.397px;height:342.397px;top:593.4px" data-node-id="3776:60" data-name="image 42637">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/normal-imgImage42637.png" />
+      </div>
+      <div style="position:absolute;height:386.727px;left:1734.48px;top:192.7px;width:296.32px" data-node-id="3776:61" data-name="image 42638">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/normal-imgImage42638.png" />
+      </div>
+      <div style="position:absolute;height:309.301px;left:971.55px;top:231.42px;width:282.66px" data-node-id="3776:64" data-name="image 42607">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/normal-imgImage42607.png" />
+      </div>
+      <div style="position:absolute;height:288.268px;left:1335.57px;top:241.93px;width:314.692px" data-node-id="3776:66" data-name="image 42639">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/normal-imgImage42639.png" />
+      </div>
+      <div style="position:absolute;left:1717.94px;width:312.862px;height:312.862px;top:1000.29px" data-node-id="3776:67" data-name="image 42640">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/normal-imgImage42640.png" />
+      </div>
+      <div style="position:absolute;left:559.16px;width:358.442px;height:358.442px;top:963.76px" data-node-id="3776:68" data-name="image 42641">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/normal-imgImage42641.png" />
+      </div>
+      <div style="position:absolute;left:2072.54px;width:362.735px;height:362.735px;top:977.08px" data-node-id="3776:69" data-name="image 42642">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/normal-imgImage42642.png" />
+      </div>
+      <div style="position:absolute;height:377.882px;left:2090.39px;top:190.06px;width:345.335px" data-node-id="3776:72" data-name="image 42608">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/normal-imgImage42608.png" />
+      </div>
+      <div style="position:absolute;height:110.146px;left:186.98px;top:1101.64px;width:330.438px" data-node-id="3776:74" data-name="image 42643">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/normal-imgImage42643.png" />
+      </div>
+    </div></div></div><div id="lit" class="board lit"><div class="board-content">    <div style="position:relative;width:100%;height:100%" data-node-id="3776:76" data-name="активные (ховеры)">
+      <div style="position:absolute;height:1153.965px;left:154.88px;top:190.06px;width:2666.281px" data-node-id="3776:77" data-name="фон (не активный)">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-position:bottom;pointer-events:none;width:100%;height:100%" src="assets/active-img.png" />
+      </div>
+      <div style="position:absolute;height:766.337px;left:159.89px;overflow:hidden;top:193.99px;width:755.766px" data-node-id="3776:105" data-name="4 ячейки ховер">
+        <div style="position:absolute;height:1156.891px;left:calc(50%-192.04px);top:calc(50%-195.28px);width:2673.04px;transform:translateX(-50%) translateY(-50%)" data-node-id="3776:106" data-name="Инвентарь подарков в золотой оправе 5">
+          <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+            <img alt="" style="position:absolute;max-width:none;object-position:bottom;width:100%;height:100%" src="assets/active-img5.png" />
+            <div style="position:absolute;background:rgba(226,84,6,0.36);inset:0;mix-blend-mode:screen" ></div>
+          </div>
+        </div>
+        <div style="position:absolute;filter:blur(19.92px);border-color:#ff882c;border-width:31.044px;border-style:solid;height:755.094px;left:-1.1px;top:8.73px;width:752.621px" data-node-id="3776:107" ></div>
+        <div style="position:absolute;filter:blur(12.03px);border-color:#ffd18d;border-width:15.522px;border-style:solid;height:755.094px;left:-1.1px;top:8.73px;width:752.621px" data-node-id="3776:108" ></div>
+        <div style="position:absolute;filter:blur(5.174px);border-color:#fff6d7;border-width:15.522px;border-style:solid;height:755.094px;left:-1.1px;top:8.73px;width:752.621px" data-node-id="3776:109" ></div>
+      </div>
+      <div style="position:absolute;display:flex;height:389px;align-items:center;justify-content:center;left:1301.04px;top:572.16px;width:760px" data-node-id="3776:111">
+        <div style="flex:none;transform:rotate(-90deg)">
+          <div style="height:760px;overflow:hidden;position:relative;width:389px" data-name="2 ячейки ховер">
+            <div style="position:absolute;height:1182.265px;left:calc(50%-4.56px);top:calc(50%-203.53px);width:2731.668px;transform:translateX(-50%) translateY(-50%)" data-node-id="3776:112" data-name="Инвентарь подарков в золотой оправе 5">
+              <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+                <img alt="" style="position:absolute;max-width:none;object-position:bottom;width:100%;height:100%" src="assets/active-img5.png" />
+                <div style="position:absolute;background:rgba(226,84,6,0.36);inset:0;mix-blend-mode:screen" ></div>
+              </div>
+            </div>
+            <div style="position:absolute;filter:blur(20.357px);border-color:#ff882c;border-width:31.725px;border-style:solid;height:759.813px;left:3.06px;top:-3.43px;width:385.835px" data-node-id="3776:113" ></div>
+            <div style="position:absolute;filter:blur(12.293px);border-color:#ffd18d;border-width:15.862px;border-style:solid;height:759.813px;left:3.06px;top:-3.43px;width:385.835px" data-node-id="3776:114" ></div>
+            <div style="position:absolute;filter:blur(5.287px);border-color:#fff6d7;border-width:15.862px;border-style:solid;height:759.813px;left:3.06px;top:-3.43px;width:385.835px" data-node-id="3776:115" ></div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;height:760px;left:2446.9px;overflow:hidden;top:197.16px;width:389px" data-node-id="3776:121" data-name="2 ячейки ховер">
+        <div style="position:absolute;height:1182.265px;left:calc(50%-4.56px);top:calc(50%-203.53px);width:2731.668px;transform:translateX(-50%) translateY(-50%)" data-node-id="3776:122" data-name="Инвентарь подарков в золотой оправе 5">
+          <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+            <img alt="" style="position:absolute;max-width:none;object-position:bottom;width:100%;height:100%" src="assets/active-img5.png" />
+            <div style="position:absolute;background:rgba(226,84,6,0.36);inset:0;mix-blend-mode:screen" ></div>
+          </div>
+        </div>
+        <div style="position:absolute;filter:blur(20.357px);border-color:#ff882c;border-width:31.725px;border-style:solid;height:759.813px;left:3.06px;top:-3.43px;width:385.835px" data-node-id="3776:123" ></div>
+        <div style="position:absolute;filter:blur(12.293px);border-color:#ffd18d;border-width:15.862px;border-style:solid;height:759.813px;left:3.06px;top:-3.43px;width:385.835px" data-node-id="3776:124" ></div>
+        <div style="position:absolute;filter:blur(5.287px);border-color:#fff6d7;border-width:15.862px;border-style:solid;height:759.813px;left:3.06px;top:-3.43px;width:385.835px" data-node-id="3776:125" ></div>
+      </div>
+      <div style="position:absolute;display:flex;height:389px;align-items:center;justify-content:center;left:919.09px;top:958.1px;width:760px" data-node-id="3776:116">
+        <div style="flex:none;transform:rotate(-90deg)">
+          <div style="height:760px;overflow:hidden;position:relative;width:389px" data-name="2 ячейки ховер">
+            <div style="position:absolute;height:1182.265px;left:calc(50%-4.56px);top:calc(50%-203.53px);width:2731.668px;transform:translateX(-50%) translateY(-50%)" data-node-id="3776:117" data-name="Инвентарь подарков в золотой оправе 5">
+              <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+                <img alt="" style="position:absolute;max-width:none;object-position:bottom;width:100%;height:100%" src="assets/active-img5.png" />
+                <div style="position:absolute;background:rgba(226,84,6,0.36);inset:0;mix-blend-mode:screen" ></div>
+              </div>
+            </div>
+            <div style="position:absolute;filter:blur(20.357px);border-color:#ff882c;border-width:31.725px;border-style:solid;height:759.813px;left:3.06px;top:-3.43px;width:385.835px" data-node-id="3776:118" ></div>
+            <div style="position:absolute;filter:blur(12.293px);border-color:#ffd18d;border-width:15.862px;border-style:solid;height:759.813px;left:3.06px;top:-3.43px;width:385.835px" data-node-id="3776:119" ></div>
+            <div style="position:absolute;filter:blur(5.287px);border-color:#fff6d7;border-width:15.862px;border-style:solid;height:759.813px;left:3.06px;top:-3.43px;width:385.835px" data-node-id="3776:120" ></div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;left:156.73px;overflow:hidden;width:388.872px;height:388.872px;top:958.23px" data-node-id="3776:126" data-name="1 ячейка ховер">
+        <div style="position:absolute;height:1182.265px;left:calc(50%-4.52px);top:50%;width:2731.668px;transform:translateX(-50%) translateY(-50%)" data-node-id="3776:127" data-name="Инвентарь подарков в золотой оправе 5">
+          <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+            <img alt="" style="position:absolute;max-width:none;object-position:bottom;width:100%;height:100%" src="assets/active-img5.png" />
+            <div style="position:absolute;background:rgba(226,84,6,0.36);inset:0;mix-blend-mode:screen" ></div>
+          </div>
+        </div>
+        <div style="position:absolute;filter:blur(20.357px);border-color:#ff882c;border-width:31.725px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:128" ></div>
+        <div style="position:absolute;filter:blur(12.293px);border-color:#ffd18d;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:129" ></div>
+        <div style="position:absolute;filter:blur(5.287px);border-color:#fff6d7;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:130" ></div>
+      </div>
+      <div style="position:absolute;left:535.11px;overflow:hidden;width:388.872px;height:388.872px;top:958.23px" data-node-id="3776:132" data-name="1 ячейка ховер">
+        <div style="position:absolute;height:1182.265px;left:calc(50%-4.52px);top:50%;width:2731.668px;transform:translateX(-50%) translateY(-50%)" data-node-id="3776:133" data-name="Инвентарь подарков в золотой оправе 5">
+          <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+            <img alt="" style="position:absolute;max-width:none;object-position:bottom;width:100%;height:100%" src="assets/active-img5.png" />
+            <div style="position:absolute;background:rgba(226,84,6,0.36);inset:0;mix-blend-mode:screen" ></div>
+          </div>
+        </div>
+        <div style="position:absolute;filter:blur(20.357px);border-color:#ff882c;border-width:31.725px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:134" ></div>
+        <div style="position:absolute;filter:blur(12.293px);border-color:#ffd18d;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:135" ></div>
+        <div style="position:absolute;filter:blur(5.287px);border-color:#fff6d7;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:136" ></div>
+      </div>
+      <div style="position:absolute;left:1672.17px;overflow:hidden;width:388.872px;height:388.872px;top:958.23px" data-node-id="3776:137" data-name="1 ячейка ховер">
+        <div style="position:absolute;height:1182.265px;left:calc(50%-4.52px);top:50%;width:2731.668px;transform:translateX(-50%) translateY(-50%)" data-node-id="3776:138" data-name="Инвентарь подарков в золотой оправе 5">
+          <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+            <img alt="" style="position:absolute;max-width:none;object-position:bottom;width:100%;height:100%" src="assets/active-img5.png" />
+            <div style="position:absolute;background:rgba(226,84,6,0.36);inset:0;mix-blend-mode:screen" ></div>
+          </div>
+        </div>
+        <div style="position:absolute;filter:blur(20.357px);border-color:#ff882c;border-width:31.725px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:139" ></div>
+        <div style="position:absolute;filter:blur(12.293px);border-color:#ffd18d;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:140" ></div>
+        <div style="position:absolute;filter:blur(5.287px);border-color:#fff6d7;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:141" ></div>
+      </div>
+      <div style="position:absolute;left:2058.47px;overflow:hidden;width:388.872px;height:388.872px;top:958.23px" data-node-id="3776:142" data-name="1 ячейка ховер">
+        <div style="position:absolute;height:1182.265px;left:calc(50%-4.52px);top:50%;width:2731.668px;transform:translateX(-50%) translateY(-50%)" data-node-id="3776:143" data-name="Инвентарь подарков в золотой оправе 5">
+          <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+            <img alt="" style="position:absolute;max-width:none;object-position:bottom;width:100%;height:100%" src="assets/active-img5.png" />
+            <div style="position:absolute;background:rgba(226,84,6,0.36);inset:0;mix-blend-mode:screen" ></div>
+          </div>
+        </div>
+        <div style="position:absolute;filter:blur(20.357px);border-color:#ff882c;border-width:31.725px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:144" ></div>
+        <div style="position:absolute;filter:blur(12.293px);border-color:#ffd18d;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:145" ></div>
+        <div style="position:absolute;filter:blur(5.287px);border-color:#fff6d7;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:146" ></div>
+      </div>
+      <div style="position:absolute;left:2058.47px;overflow:hidden;width:388.872px;height:388.872px;top:570.45px" data-node-id="3776:152" data-name="1 ячейка ховер">
+        <div style="position:absolute;height:1182.265px;left:calc(50%-4.52px);top:50%;width:2731.668px;transform:translateX(-50%) translateY(-50%)" data-node-id="3776:153" data-name="Инвентарь подарков в золотой оправе 5">
+          <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+            <img alt="" style="position:absolute;max-width:none;object-position:bottom;width:100%;height:100%" src="assets/active-img5.png" />
+            <div style="position:absolute;background:rgba(226,84,6,0.36);inset:0;mix-blend-mode:screen" ></div>
+          </div>
+        </div>
+        <div style="position:absolute;filter:blur(20.357px);border-color:#ff882c;border-width:31.725px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:154" ></div>
+        <div style="position:absolute;filter:blur(12.293px);border-color:#ffd18d;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:155" ></div>
+        <div style="position:absolute;filter:blur(5.287px);border-color:#fff6d7;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:156" ></div>
+      </div>
+      <div style="position:absolute;left:2058.47px;overflow:hidden;width:388.872px;height:388.872px;top:184.1px" data-node-id="3776:157" data-name="1 ячейка ховер">
+        <div style="position:absolute;height:1182.265px;left:calc(50%-4.52px);top:50%;width:2731.668px;transform:translateX(-50%) translateY(-50%)" data-node-id="3776:158" data-name="Инвентарь подарков в золотой оправе 5">
+          <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+            <img alt="" style="position:absolute;max-width:none;object-position:bottom;width:100%;height:100%" src="assets/active-img5.png" />
+            <div style="position:absolute;background:rgba(226,84,6,0.36);inset:0;mix-blend-mode:screen" ></div>
+          </div>
+        </div>
+        <div style="position:absolute;filter:blur(20.357px);border-color:#ff882c;border-width:31.725px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:159" ></div>
+        <div style="position:absolute;filter:blur(12.293px);border-color:#ffd18d;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:160" ></div>
+        <div style="position:absolute;filter:blur(5.287px);border-color:#fff6d7;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:161" ></div>
+      </div>
+      <div style="position:absolute;left:1677.93px;overflow:hidden;width:388.872px;height:388.872px;top:184.1px" data-node-id="3776:162" data-name="1 ячейка ховер">
+        <div style="position:absolute;height:1182.265px;left:calc(50%-4.52px);top:50%;width:2731.668px;transform:translateX(-50%) translateY(-50%)" data-node-id="3776:163" data-name="Инвентарь подарков в золотой оправе 5">
+          <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+            <img alt="" style="position:absolute;max-width:none;object-position:bottom;width:100%;height:100%" src="assets/active-img5.png" />
+            <div style="position:absolute;background:rgba(226,84,6,0.36);inset:0;mix-blend-mode:screen" ></div>
+          </div>
+        </div>
+        <div style="position:absolute;filter:blur(20.357px);border-color:#ff882c;border-width:31.725px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:164" ></div>
+        <div style="position:absolute;filter:blur(12.293px);border-color:#ffd18d;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:165" ></div>
+        <div style="position:absolute;filter:blur(5.287px);border-color:#fff6d7;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:166" ></div>
+      </div>
+      <div style="position:absolute;left:1289.05px;overflow:hidden;width:388.872px;height:388.872px;top:184.1px" data-node-id="3776:169" data-name="1 ячейка ховер">
+        <div style="position:absolute;height:1182.265px;left:calc(50%-4.52px);top:50%;width:2731.668px;transform:translateX(-50%) translateY(-50%)" data-node-id="3776:170" data-name="Инвентарь подарков в золотой оправе 5">
+          <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+            <img alt="" style="position:absolute;max-width:none;object-position:bottom;width:100%;height:100%" src="assets/active-img5.png" />
+            <div style="position:absolute;background:rgba(226,84,6,0.36);inset:0;mix-blend-mode:screen" ></div>
+          </div>
+        </div>
+        <div style="position:absolute;filter:blur(20.357px);border-color:#ff882c;border-width:31.725px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:171" ></div>
+        <div style="position:absolute;filter:blur(12.293px);border-color:#ffd18d;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:172" ></div>
+        <div style="position:absolute;filter:blur(5.287px);border-color:#fff6d7;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:173" ></div>
+      </div>
+      <div style="position:absolute;left:912.17px;overflow:hidden;width:388.872px;height:388.872px;top:181.58px" data-node-id="3776:174" data-name="1 ячейка ховер">
+        <div style="position:absolute;height:1182.265px;left:calc(50%-4.52px);top:50%;width:2731.668px;transform:translateX(-50%) translateY(-50%)" data-node-id="3776:175" data-name="Инвентарь подарков в золотой оправе 5">
+          <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+            <img alt="" style="position:absolute;max-width:none;object-position:bottom;width:100%;height:100%" src="assets/active-img5.png" />
+            <div style="position:absolute;background:rgba(226,84,6,0.36);inset:0;mix-blend-mode:screen" ></div>
+          </div>
+        </div>
+        <div style="position:absolute;filter:blur(20.357px);border-color:#ff882c;border-width:31.725px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:176" ></div>
+        <div style="position:absolute;filter:blur(12.293px);border-color:#ffd18d;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:177" ></div>
+        <div style="position:absolute;filter:blur(5.287px);border-color:#fff6d7;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:178" ></div>
+      </div>
+      <div style="position:absolute;left:912.5px;overflow:hidden;width:388.872px;height:388.872px;top:572.97px" data-node-id="3776:179" data-name="1 ячейка ховер">
+        <div style="position:absolute;height:1182.265px;left:calc(50%-4.52px);top:50%;width:2731.668px;transform:translateX(-50%) translateY(-50%)" data-node-id="3776:180" data-name="Инвентарь подарков в золотой оправе 5">
+          <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+            <img alt="" style="position:absolute;max-width:none;object-position:bottom;width:100%;height:100%" src="assets/active-img5.png" />
+            <div style="position:absolute;background:rgba(226,84,6,0.36);inset:0;mix-blend-mode:screen" ></div>
+          </div>
+        </div>
+        <div style="position:absolute;filter:blur(20.357px);border-color:#ff882c;border-width:31.725px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:181" ></div>
+        <div style="position:absolute;filter:blur(12.293px);border-color:#ffd18d;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:182" ></div>
+        <div style="position:absolute;filter:blur(5.287px);border-color:#fff6d7;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:183" ></div>
+      </div>
+      <div style="position:absolute;left:2450.77px;overflow:hidden;width:388.872px;height:388.872px;top:958.23px" data-node-id="3776:147" data-name="1 ячейка ховер">
+        <div style="position:absolute;height:1182.265px;left:calc(50%-4.52px);top:50%;width:2731.668px;transform:translateX(-50%) translateY(-50%)" data-node-id="3776:148" data-name="Инвентарь подарков в золотой оправе 5">
+          <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+            <img alt="" style="position:absolute;max-width:none;object-position:bottom;width:100%;height:100%" src="assets/active-img5.png" />
+            <div style="position:absolute;background:rgba(226,84,6,0.36);inset:0;mix-blend-mode:screen" ></div>
+          </div>
+        </div>
+        <div style="position:absolute;filter:blur(20.357px);border-color:#ff882c;border-width:31.725px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:149" ></div>
+        <div style="position:absolute;filter:blur(12.293px);border-color:#ffd18d;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:150" ></div>
+        <div style="position:absolute;filter:blur(5.287px);border-color:#fff6d7;border-width:15.862px;border-style:solid;height:383.098px;left:5.76px;top:2.52px;width:377.718px" data-node-id="3776:151" ></div>
+      </div>
+      <div style="position:absolute;height:1583.682px;left:0;top:0;width:2981.965px" data-node-id="3776:78" data-name="рамка">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/active-img1.png" />
+      </div>
+      <div style="position:absolute;left:145.47px;width:827.374px;height:827.374px;top:164.68px" data-node-id="3776:211" data-name="image 42632">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/active-imgImage42632.png" />
+      </div>
+      <div style="position:absolute;display:flex;height:657.854px;align-items:center;justify-content:center;left:2279.05px;top:267.02px;width:685.802px" data-node-id="3776:212">
+        <div style="flex:none;transform:rotate(-20.19deg)">
+          <div style="height:499.792px;position:relative;width:546.895px" data-name="image 42635">
+            <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/active-imgImage42635.png" />
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;height:291.557px;left:1061.24px;top:1012.67px;width:493.591px" data-node-id="3776:213" data-name="image 42633">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/active-imgImage42633.png" />
+      </div>
+      <div style="position:absolute;height:369.001px;left:1396.91px;top:580.38px;width:553.501px" data-node-id="3776:214" data-name="image 42634">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/active-imgImage42634.png" />
+      </div>
+      <div style="position:absolute;left:2474.17px;width:309.405px;height:309.405px;top:1003.74px" data-node-id="3776:215">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/active-imgRectangle376715716.png" />
+      </div>
+      <div style="position:absolute;height:339.41px;left:972.85px;top:596.38px;width:282.661px" data-node-id="3776:216" data-name="image 42636">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/active-imgImage42636.png" />
+      </div>
+      <div style="position:absolute;left:2072.54px;width:342.397px;height:342.397px;top:593.4px" data-node-id="3776:217" data-name="image 42637">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/active-imgImage42637.png" />
+      </div>
+      <div style="position:absolute;height:386.727px;left:1734.48px;top:192.7px;width:296.32px" data-node-id="3776:218" data-name="image 42638">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/active-imgImage42638.png" />
+      </div>
+      <div style="position:absolute;height:309.301px;left:971.55px;top:231.42px;width:282.66px" data-node-id="3776:219" data-name="image 42607">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/active-imgImage42607.png" />
+      </div>
+      <div style="position:absolute;height:288.268px;left:1335.57px;top:241.93px;width:314.692px" data-node-id="3776:220" data-name="image 42639">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/active-imgImage42639.png" />
+      </div>
+      <div style="position:absolute;left:1717.94px;width:312.862px;height:312.862px;top:1000.29px" data-node-id="3776:221" data-name="image 42640">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/active-imgImage42640.png" />
+      </div>
+      <div style="position:absolute;left:559.16px;width:358.442px;height:358.442px;top:963.76px" data-node-id="3776:222" data-name="image 42641">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/active-imgImage42641.png" />
+      </div>
+      <div style="position:absolute;left:2072.54px;width:362.735px;height:362.735px;top:977.08px" data-node-id="3776:223" data-name="image 42642">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/active-imgImage42642.png" />
+      </div>
+      <div style="position:absolute;height:377.882px;left:2090.39px;top:190.06px;width:345.335px" data-node-id="3776:224" data-name="image 42608">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/active-imgImage42608.png" />
+      </div>
+      <div style="position:absolute;height:110.146px;left:186.98px;top:1101.64px;width:330.438px" data-node-id="3776:225" data-name="image 42643">
+        <img alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/active-imgImage42643.png" />
+      </div>
+    </div></div></div><div id="slots"></div></div><div id="focus" hidden><span class="eyebrow">Лот на торгах</span><div id="gift-frame"><img id="gift-image" alt=""></div><h2 id="gift-name"></h2><p>Ставки принимаются в чате Zoom</p></div></div><div class="controls"><p id="hint" aria-live="polite"></p><div class="action-bar"><div class="action-side"><button class="secondary" id="return" hidden>Вернуть лот</button></div><div class="action-main"><button class="primary" id="pick" disabled>Загрузка подарков…</button><div id="timer-controls" hidden><label id="duration-label">Отсчёт <select id="duration"><option value="5">5 секунд</option><option value="3">3 секунды</option></select></label><button class="primary" id="start">Начать отсчёт</button><div id="running-controls" hidden><button class="primary" id="stop">Остановить</button><button class="secondary" id="restart">Заново</button></div></div><button class="primary" id="next" hidden>К инвентарю</button></div><div class="action-side"><button class="secondary" id="dice">Бросить кубик</button><small>При равной ставке</small></div></div></div></section>
+<aside><div class="aside-title"><h2>Участники</h2><span id="count"></span></div><div class="list-head"><span>Имя игрока</span><span>Всего в тайнике</span></div><div id="people"></div></aside></main><div id="notice" role="status"></div></div><dialog id="dice-dialog" aria-labelledby="dice-title"><div class="dice-header"><div><span class="eyebrow">Равные ставки</span><h2 id="dice-title">Бросок судьбы</h2></div><button id="dice-close" class="secondary">Закрыть</button></div><p id="dice-help">По одному броску для каждого участника. Большее число побеждает.</p><div class="dice-players"><section><label>Первый участник<input id="dice-name-0" list="dice-names" placeholder="Имя участника" maxlength="100"></label><div class="dice-animation" id="dice-animation-0"></div><output id="dice-result-0">—</output></section><section><label>Второй участник<input id="dice-name-1" list="dice-names" placeholder="Имя участника" maxlength="100"></label><div class="dice-animation" id="dice-animation-1"></div><output id="dice-result-1">—</output></section></div><datalist id="dice-names"></datalist><p id="dice-verdict" aria-live="polite"></p><div class="dice-buttons"><button id="dice-roll" class="primary">Бросить за первого</button><button id="dice-new" class="secondary">Новый раунд</button></div><p id="dice-loading"></p></dialog><script>(() => {
+'use strict';
+const $=id=>document.getElementById(id), KEY='chronoscope-auction-orbita-v1';
+const gifts=[
+ [
+  "normal-imgImage42632",
+  "Умное кольцо OURA",
+  0,
+  0,
+  2,
+  2
+ ],
+ [
+  "normal-imgImage42607",
+  "Сертификат Яндекс Афиша на 10 000 ₽",
+  2,
+  0,
+  1,
+  1
+ ],
+ [
+  "normal-imgImage42639",
+  "Сертификат ФитМост на 10 000 ₽",
+  3,
+  0,
+  1,
+  1
+ ],
+ [
+  "normal-imgImage42638",
+  "Стабилизатор DJI Osmo Mobile 7",
+  4,
+  0,
+  1,
+  1
+ ],
+ [
+  "normal-imgImage42608",
+  "Подписка Amediateka на год",
+  5,
+  0,
+  1,
+  1
+ ],
+ [
+  "normal-imgImage42635",
+  "Массажер для шеи YAMAGUCHI Kubi",
+  6,
+  0,
+  1,
+  2
+ ],
+ [
+  "normal-imgImage42636",
+  "Mi Bedside Lamp 2",
+  2,
+  1,
+  1,
+  1
+ ],
+ [
+  "normal-imgImage42634",
+  "Сертификат Аэрофлот на 30 000 ₽",
+  3,
+  1,
+  2,
+  1
+ ],
+ [
+  "normal-imgImage42637",
+  "Аэрогриль Xiaomi Air Fryer",
+  5,
+  1,
+  1,
+  1
+ ],
+ [
+  "normal-imgImage42643",
+  "Сертификат OZON на 5 000 ₽",
+  0,
+  2,
+  1,
+  1
+ ],
+ [
+  "normal-imgImage42641",
+  "Сертификат Lamoda на 10 000 ₽",
+  1,
+  2,
+  1,
+  1
+ ],
+ [
+  "normal-imgImage42633",
+  "Умные очки BleeqUp Ranger AI Sports Glasses с камерой",
+  2,
+  2,
+  2,
+  1
+ ],
+ [
+  "normal-imgImage42640",
+  "Сертификат OneTwoTrip на 10 000 ₽",
+  4,
+  2,
+  1,
+  1
+ ],
+ [
+  "normal-imgImage42642",
+  "Платформа лекций Арзамас на год",
+  5,
+  2,
+  1,
+  1
+ ],
+ [
+  "normal-imgRectangle376715716",
+  "Сертификат Золотое Яблоко на 5 000 ₽",
+  6,
+  2,
+  1,
+  1
+ ]
+].map(([asset,name,x,y,w,h],id)=>({id,asset,name,x:155+x*381,y:190+y*384,w:w*381,h:h*384}));
+let state={company:'orbita',version:1,selected:null,people:[],source:'',savedAt:null,sold:[]},history=[],rolling=false,ready=false;
+let deadline=0,timer=null,audioContext=null;
+const isCounting=()=>deadline>0;
+const isSold=()=>state.selected!==null&&state.sold.includes(state.selected);
+const available=()=>gifts.filter(g=>!state.sold.includes(g.id));
+const clone=x=>JSON.parse(JSON.stringify(x));
+function valid(s){return s&&s.company==='orbita'&&s.version===1&&(s.selected===null||Number.isInteger(s.selected)&&s.selected>=0&&s.selected<15)&&(s.sold===undefined||Array.isArray(s.sold)&&s.sold.every(id=>Number.isInteger(id)&&id>=0&&id<15)&&new Set(s.sold).size===s.sold.length)&&Array.isArray(s.people)&&s.people.length<=10000&&s.people.every(p=>typeof p.name==='string'&&p.name.length<500&&(p.total===null||typeof p.total==='number'&&Number.isFinite(p.total))&&typeof p.done==='boolean');}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))state={...s,sold:s.sold||[]};}catch{}
+function notice(t){$('notice').textContent=t;$('notice').classList.add('show');clearTimeout(notice.timer);notice.timer=setTimeout(()=>$('notice').classList.remove('show'),4500);}
+function persist(){state.savedAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(state));}catch{notice('Сохранение недоступно — скачайте резервную копию');}}
+function change(fn){history.push(clone(state));if(history.length>30)history.shift();fn();persist();render();}
+const giftBounds={"normal-imgImage42635": [2020, 2048, 39, 125, 1962, 1902], "normal-imgRectangle376715716": [1500, 1500, 1, 19, 1456, 1483], "normal-imgImage42607": [1500, 1500, 31, 0, 1362, 1452], "normal-imgImage42608": [1500, 1500, 263, 3, 1313, 1482], "normal-imgImage42638": [1500, 1500, 326, 196, 1167, 1302], "normal-imgImage42641": [1500, 1500, 179, 296, 1224, 1162], "normal-imgImage42634": [2048, 1017, 373, 75, 1767, 974], "normal-imgImage42637": [1500, 1500, 240, 238, 1301, 1292], "normal-imgImage42633": [2048, 1017, 44, 29, 1946, 989], "normal-imgImage42640": [1500, 1500, 234, 296, 1223, 1204], "normal-imgImage42632": [2020, 2048, 137, 241, 1820, 1925], "normal-imgImage42636": [1500, 1500, 99, 46, 1471, 1500], "normal-imgImage42643": [1500, 1500, 165, 561, 1400, 964], "normal-imgImage42639": [1500, 1500, 282, 290, 1225, 1204], "normal-imgImage42642": [1500, 1500, 232, 198, 1351, 1308]};
+function fitGift(){if(state.selected===null)return;const frame=$('gift-frame'),img=$('gift-image');const [w,h,x,y,right,bottom]=giftBounds[gifts[state.selected].asset];const scale=Math.min(frame.clientWidth/(right-x),frame.clientHeight/(bottom-y));img.style.width=w*scale+'px';img.style.height=h*scale+'px';img.style.left=((frame.clientWidth-(right-x)*scale)/2-x*scale)+'px';img.style.top=((frame.clientHeight-(bottom-y)*scale)/2-y*scale)+'px';}
+new ResizeObserver(fitGift).observe($('gift-frame'));
+function showHighlight(id){const g=gifts[id];$('lit').style.clipPath=`inset(${g.y/1584*100}% ${(2982-g.x-g.w)/2982*100}% ${(1584-g.y-g.h)/1584*100}% ${g.x/2982*100}%)`;$('lit').style.opacity=1;}
+function renderPeople(){const fragment=document.createDocumentFragment();state.people.forEach((p,i)=>{const label=document.createElement('label');label.className='person'+(p.done?' done':'');const check=document.createElement('input');check.type='checkbox';check.checked=p.done;check.setAttribute('aria-label','Подарок получен: '+p.name);check.addEventListener('change',()=>change(()=>{state.people[i].done=check.checked;}));const name=document.createElement('span');name.className='person-name';const words=p.name.trim().split(/\s+/);for(const part of [words.shift(),words.join(' ')].filter(Boolean)){const line=document.createElement('span');line.textContent=part;name.append(line);}const balance=document.createElement('span');balance.className='balance';const coin=document.createElement('img');coin.src='https://pechkina4-spec.github.io/music-ng-site/chronoscope-auction/assets/coin.png';coin.alt='Золото:';const number=document.createElement('span');number.textContent=p.total===null?'—':p.total.toLocaleString('ru-RU');balance.append(coin,number);label.append(check,name,balance);fragment.append(label);});$('people').replaceChildren(fragment);$('count').textContent=state.people.filter(p=>p.done).length+' / '+state.people.length;$('source').textContent=state.source.replace(/\s*·\s*/g, ' — ')||'Загружаем список участников…';}
+function render(){
+ const selected=state.selected!==null,sold=isSold(),counting=isCounting(),left=available().length;
+ $('inventory').hidden=selected;$('focus').hidden=!selected;$('pick').hidden=selected;
+ $('return').hidden=!selected||sold;$('return').disabled=counting;
+ $('pick').disabled=!ready||rolling||!left;
+ $('pick').classList.toggle('is-rolling',rolling);
+ $('pick').textContent=rolling?'Судьба выбираeт…':!ready?'Загрузка подарков…':left?'Выбрать лот':'Все подарки проданы';
+ $('stage-title').textContent=selected?(sold?'Лот продан':'Торги открыты'):'';document.querySelector('.section-heading').hidden=!selected;
+ $('hint').textContent=selected?(counting?'Идёт отсчёт':''):rolling?'Следим за золотым светом…':'Доступно подарков: '+left+' из 15';
+ $('hint').hidden=!$('hint').textContent;
+ if(selected){const g=gifts[state.selected];$('gift-image').src='assets/'+g.asset+'.png';$('gift-image').alt=g.name;$('gift-name').textContent=g.name;fitGift();}
+ $('timer-controls').hidden=!selected||sold;$('next').hidden=!sold;
+ $('start').hidden=counting;$('running-controls').hidden=!counting;$('duration-label').hidden=counting;
+ $('countdown').hidden=!counting;$('focus').classList.toggle('counting',counting);
+ $('focus').classList.toggle('sold',sold);document.querySelector('#focus .eyebrow').textContent=sold?'Лот продан':'Лот на торгах';document.querySelector('#focus p').textContent=sold?'Торги по этому лоту завершены':'Ставки принимаются в чате Zoom';$('celebration').hidden=!sold;
+ $('undo').disabled=rolling||counting||!history.length;$('reset').disabled=rolling||counting;$('import').disabled=rolling||counting;$('refresh').disabled=rolling||counting;
+ const overlays=document.createDocumentFragment();for(const id of state.sold){const g=gifts[id],el=document.createElement('div');el.className='sold-slot';el.style.cssText='left:'+g.x/2982*100+'%;top:'+g.y/1584*100+'%;width:'+g.w/2982*100+'%;height:'+g.h/1584*100+'%';el.textContent='Продан';overlays.append(el);}$('slots').replaceChildren(overlays);
+ renderPeople();
+ $('dice').disabled=rolling||counting||sold;
+ $('dice').dataset.lot=state.selected===null?'preview':String(state.selected);
+}
+function randomIndex(n){const b=new Uint32Array(1),limit=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(b);}while(b[0]>=limit);return b[0]%n;}
+$('pick').addEventListener('click',async()=>{if(rolling||!ready||state.selected!==null)return;const pool=available();if(!pool.length)return;rolling=true;render();const winner=randomIndex(pool.length),start=randomIndex(pool.length),steps=pool.length===1?0:pool.length*2+(winner-start+pool.length)%pool.length;for(let i=0;i<=steps;i++){showHighlight(pool[(start+i)%pool.length].id);await new Promise(r=>setTimeout(r,110+Math.pow(i/Math.max(1,steps),3)*250));}await new Promise(r=>setTimeout(r,650));rolling=false;change(()=>{state.selected=pool[winner].id;});$('lit').style.opacity=0;});
+function clearCountdown(){clearInterval(timer);timer=null;deadline=0;$('countdown').textContent='';}
+function strike(){try{if(!audioContext)return;const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.connect(gain);gain.connect(audioContext.destination);osc.frequency.setValueAtTime(170,audioContext.currentTime);osc.frequency.exponentialRampToValueAtTime(40,audioContext.currentTime+.2);gain.gain.setValueAtTime(.3,audioContext.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.25);osc.start();osc.stop(audioContext.currentTime+.25);}catch{}}
+function finishSale(){if(!isCounting()||state.selected===null||isSold())return;clearCountdown();change(()=>{state.sold.push(state.selected);});strike();$('celebration').classList.remove('play');void $('celebration').offsetWidth;$('celebration').classList.add('play');const pieces=document.createDocumentFragment();for(let i=0;i<45;i++){const p=document.createElement('i');p.style.cssText='--x:'+Math.random()*100+'%;--delay:'+Math.random()*.5+'s;--turn:'+Math.random()*720+'deg';pieces.append(p);}$('confetti').replaceChildren(pieces);}
+function tick(){if(!isCounting())return;const remaining=deadline-performance.now();if(remaining<=0){finishSale();return;}const digit=String(Math.ceil(remaining/1000));if($('countdown').textContent!==digit){$('countdown').textContent=digit;$('countdown').style.animation='none';void $('countdown').offsetWidth;$('countdown').style.animation='countPulse .8s ease-out';}}
+function startTimer(){if(state.selected===null||isSold()||rolling)return;if(isCounting()&&performance.now()>=deadline){finishSale();return;}clearCountdown();try{audioContext ||= new (window.AudioContext||window.webkitAudioContext)();audioContext.resume().catch(()=>{});}catch{}deadline=performance.now()+Number($('duration').value)*1000;tick();render();timer=setInterval(tick,40);}
+$('start').addEventListener('click',startTimer);$('restart').addEventListener('click',startTimer);
+$('stop').addEventListener('click',()=>{if(!isCounting())return;if(performance.now()>=deadline){finishSale();return;}clearCountdown();render();notice('Отсчёт остановлен. Торги продолжаются.');});
+$('next').addEventListener('click',()=>change(()=>{state.selected=null;}));
+$('return').addEventListener('click',()=>{if(rolling||isCounting()||isSold())return;change(()=>{state.selected=null;});});
+$('undo').addEventListener('click',()=>{if(rolling||isCounting()||!history.length)return;state=history.pop();persist();render();notice('Последнее действие отменено');});
+$('reset').addEventListener('click',()=>{if(rolling||isCounting()||!confirm('Сбросить все продажи, вернуть выбранный лот и снять отметки участников? Список и баллы останутся.'))return;change(()=>{state.selected=null;state.sold=[];state.people.forEach(p=>p.done=false);});$('menu').open=false;});
+$('export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='chronoscope-orbita-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('import').addEventListener('change',async e=>{const f=e.target.files[0];if(!f||rolling||isCounting())return;try{if(f.size>2000000)throw Error();const s=JSON.parse(await f.text());if(!valid(s))throw Error();if(confirm('Заменить текущее состояние данными резервной копии?')){change(()=>{state={...clone(s),sold:s.sold||[]};});notice('Резервная копия восстановлена');}}catch{notice('Не удалось прочитать копию. Нужен JSON этого черновика.');}finally{e.target.value='';}});
+function googlePeople(){return new Promise((resolve,reject)=>{const script=document.createElement('script'),cb='auctionSheet_'+Date.now();let timer;const finish=(error,data)=>{clearTimeout(timer);script.remove();window[cb]=()=>{};setTimeout(()=>delete window[cb],30000);error?reject(error):resolve(data);};window[cb]=d=>{try{if(d.status!=='ok'||!d.table)throw Error();const people=d.table.rows.filter(r=>r.c[0]?.v).map(r=>({name:String(r.c[0].v).trim(),total:typeof r.c[10]?.v==='number'?r.c[10].v:null,done:false})).sort((a,b)=>(b.total??-Infinity)-(a.total??-Infinity));if(!people.length)throw Error();finish(null,people);}catch{finish(Error('Нет данных'));}};timer=setTimeout(()=>finish(Error('Тайм-аут')),12000);script.onerror=()=>finish(Error('Сеть'));script.src='https://docs.google.com/spreadsheets/d/1HncX6lzbMSfxJC_beaWPz7HQnMk2E4HoBaIlaWBg1wI/gviz/tq?gid=950371198&headers=1&range=A:K&tqx='+encodeURIComponent('out:json;responseHandler:'+cb);document.head.append(script);});}
+$('refresh').addEventListener('click',async()=>{if(rolling)return;if(state.people.length&&!confirm('Загрузить новый список из Google? Отметки участников будут сняты. Текущий список можно сначала сохранить в резервную копию.'))return;$('refresh').disabled=true;try{const people=await googlePeople();change(()=>{state.people=people;state.sheetId='950371198';state.source='Орбита — '+new Date().toLocaleString('ru-RU');});notice('Список загружен и зафиксирован');}catch{notice('Google не ответил. Текущий список сохранён.');}finally{$('refresh').disabled=false;}});
+async function init(){render();if(!state.people.length||state.sheetId!=='950371198'){try{const people=await googlePeople();state.people=people;state.sheetId='950371198';state.source='Орбита — '+new Date().toLocaleString('ru-RU');persist();render();}catch{notice('Не удалось загрузить Орбита. Повторите загрузку в настройках.');$('source').textContent='Орбита не загружен. Настройки → Загрузить список Орбита';}}try{await Promise.all(["active-img", "normal-imgImage42642", "active-imgRectangle376715716", "normal-imgImage42643", "normal-imgImage42641", "normal-imgImage42640", "active-imgImage42641", "active-imgImage42640", "active-imgImage42642", "active-imgImage42643", "normal-img1", "normal-imgImage42635", "active-img5", "normal-imgImage42608", "normal-imgImage42634", "normal-img", "active-imgImage42633", "normal-imgImage42636", "normal-imgImage42637", "active-imgImage42632", "active-imgImage42636", "normal-imgImage42633", "normal-imgImage42632", "active-imgImage42637", "active-imgImage42635", "active-img1", "active-imgImage42634", "active-imgImage42608", "active-imgImage42639", "active-imgImage42638", "active-imgImage42607", "normal-imgImage42607", "normal-imgImage42639", "normal-imgImage42638", "normal-imgRectangle376715716"].map(name=>new Promise((resolve,reject)=>{const img=new Image();img.onload=resolve;img.onerror=reject;img.src='assets/'+name+'.png';})));ready=true;render();}catch{$('pick').textContent='Не все изображения загрузились';notice('Обновите страницу, чтобы повторить загрузку подарков');}}
+const sizeInventory=()=>{const scene=document.querySelector('.scene');$('inventory').style.width=Math.max(0,Math.min(scene.clientWidth,scene.clientHeight*2982/1584))+'px';$('inventory').style.setProperty('--board-scale',$('inventory').clientWidth/2981.965);};new ResizeObserver(sizeInventory).observe(document.querySelector('.scene'));sizeInventory();
+init();
+})();
+</script><script src="https://pechkina4-spec.github.io/music-ng-site/chronoscope-auction/vendor/lottie.min.js"></script><script>(() => {
+'use strict';
+const $=id=>document.getElementById(id),dialog=$('dice-dialog'),KEY='chronoscope-dice-orbita-v1';
+const cache=new Map(),players=[null,null];let busy=false,round={lot:'preview',names:['',''],results:[]},generation=0;
+const valid=r=>r&&typeof r.lot==='string'&&Array.isArray(r.names)&&r.names.length===2&&r.names.every(n=>typeof n==='string'&&n.length<=100)&&Array.isArray(r.results)&&r.results.length<=2&&r.results.every(n=>Number.isInteger(n)&&n>=1&&n<=20);
+try{const r=JSON.parse(localStorage.getItem(KEY));if(valid(r))round=r;}catch{}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(round));}catch{$('dice-loading').textContent='Сохранение бросков недоступно в этом браузере';}}
+function random(){const a=new Uint32Array(1),limit=Math.floor(4294967296/20)*20;do{crypto.getRandomValues(a);}while(a[0]>=limit);return a[0]%20+1;}
+function animation(value){if(!cache.has(value)){cache.set(value,fetch('https://pechkina4-spec.github.io/music-ng-site/chronoscope-auction/assets/dice/golden-d20-'+String(value).padStart(2,'0')+'.json').then(r=>{if(!r.ok)throw Error('load');return r.json();}));}return cache.get(value);}
+function destroy(){for(let i=0;i<2;i++){players[i]?.destroy();players[i]=null;$('dice-animation-'+i).replaceChildren();}}
+function render(){for(let i=0;i<2;i++){$('dice-name-'+i).disabled=busy||round.results.length>0;$('dice-result-'+i).textContent=busy&&i===round.results.length-1?'…':round.results[i]??'—';}const names=round.names.map((n,i)=>n.trim()||'Участник '+(i+1));let verdict='';if(busy)verdict='Кубик решает…';else if(round.results.length===1)verdict='Первый результат сохранён. Теперь второй бросок.';else if(round.results.length===2){const [a,b]=round.results;verdict=a===b?'Ничья: '+a+' : '+b+'. Нужен новый раунд.':'Побеждает '+names[a>b?0:1]+' — '+a+' : '+b;}$('dice-verdict').textContent=verdict;$('dice-roll').disabled=busy||round.results.length===2;$('dice-roll').textContent=busy?'Кубик лeтит…':round.results.length===0?'Бросить за первого':round.results.length===1?'Бросить за второго':'Раунд завершён';$('dice-new').disabled=busy;$('dice-close').disabled=busy;}
+function reset(){generation++;destroy();round={lot:$('dice').dataset.lot||'preview',names:[0,1].map(i=>$('dice-name-'+i).value.trim()),results:[]};save();render();}
+$('dice').addEventListener('click',()=>{if($('dice').disabled)return;const lot=$('dice').dataset.lot||'preview';if(lot!==round.lot){destroy();round={lot,names:['',''],results:[]};save();}for(let i=0;i<2;i++)$('dice-name-'+i).value=round.names[i];const options=document.createDocumentFragment();document.querySelectorAll('.person:not(.done) .person-name').forEach(n=>{const o=document.createElement('option');o.value=Array.from(n.children,c=>c.textContent).join(' ');options.append(o);});$('dice-names').replaceChildren(options);render();dialog.showModal();restoreArtwork();});
+$('dice-close').addEventListener('click',()=>{if(!busy)dialog.close();});dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
+for(let i=0;i<2;i++)$('dice-name-'+i).addEventListener('input',()=>{round.names[i]=$('dice-name-'+i).value;save();});
+let confirmReset=false;
+$('dice-new').addEventListener('click',()=>{if(busy)return;const tie=round.results.length===2&&round.results[0]===round.results[1];if(round.results.length&&!tie&&!confirmReset){confirmReset=true;$('dice-new').textContent='Подтвердить новый раунд';return;}confirmReset=false;$('dice-new').textContent='Новый раунд';reset();});
+$('dice-roll').addEventListener('click',async()=>{if(busy||round.results.length>=2)return;busy=true;const index=round.results.length,value=random(),token=++generation;round.names=[0,1].map(i=>$('dice-name-'+i).value.trim());round.results.push(value);save();render();let settled=false,watchdog;const finish=(fallback=false)=>{if(settled||token!==generation)return;settled=true;clearTimeout(watchdog);busy=false;if(fallback){players[index]?.destroy();players[index]=null;$('dice-loading').textContent='Анимация недоступна — показан тот же сохранённый результат.';}render();};watchdog=setTimeout(()=>finish(true),7000);try{const data=await animation(value);if(settled||token!==generation)return;if(!window.lottie)throw Error('player');players[index]?.destroy();players[index]=window.lottie.loadAnimation({container:$('dice-animation-'+index),renderer:'svg',loop:false,autoplay:false,animationData:JSON.parse(JSON.stringify(data)),rendererSettings:{preserveAspectRatio:'xMidYMid meet'}});players[index].addEventListener('complete',()=>{players[index].goToAndStop(150,true);finish();});players[index].addEventListener('data_failed',()=>finish(true));players[index].addEventListener('error',()=>finish(true));players[index].play();}catch{finish(true);}});
+async function restoreArtwork(){const token=generation;for(let i=0;i<round.results.length;i++){if(players[i])continue;try{const data=await animation(round.results[i]);if(token!==generation||busy||players[i]||!window.lottie)continue;const player=window.lottie.loadAnimation({container:$('dice-animation-'+i),renderer:'svg',loop:false,autoplay:false,animationData:JSON.parse(JSON.stringify(data))});players[i]=player;player.addEventListener('DOMLoaded',()=>player.goToAndStop(150,true));}catch{}}}
+$('dice-loading').textContent='Подготавливаем 20 анимаций…';Promise.allSettled(Array.from({length:20},(_,i)=>animation(i+1))).then(results=>{$('dice-loading').textContent=results.every(r=>r.status==='fulfilled')?'':'Часть анимаций недоступна. Числовой бросок работает.';});
+})();
+</script><script>(() => {
+  'use strict';
+  const selector = 'h1, h2, .primary, .secondary, .person-name > span, #celebration strong';
+  function applyCapitals() {
+    document.querySelectorAll(selector).forEach(element => {
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (!node.parentElement.closest('.legend-initial') && /\p{Lu}/u.test(node.textContent)) nodes.push(node);
+      }
+      for (const node of nodes) {
+        const fragment = document.createDocumentFragment();
+        for (const part of node.textContent.split(/(\p{Lu}+)/u)) {
+          if (!part) continue;
+          if (/^\p{Lu}/u.test(part)) {
+            const capital = document.createElement('span');
+            capital.className = 'legend-initial';
+            capital.textContent = part;
+            fragment.append(capital);
+          } else fragment.append(document.createTextNode(part));
+        }
+        node.replaceWith(fragment);
+      }
+    });
+  }
+  applyCapitals();
+  // Skip decorated text so dynamic captions never acquire nested size increases.
+  for (const id of ['auction', 'dice-dialog']) {
+    new MutationObserver(applyCapitals).observe(document.getElementById(id), {subtree:true, childList:true, characterData:true});
+  }
+})();
+</script></body></html>
